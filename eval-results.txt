@@ -1,0 +1,252 @@
+Проверка приложения и судьи
+Локальная Qwen3-1.7B Q8_0 в обеих ролях. llama.cpp b13729, температура 0,4.
+В разделе со справочником каждая строка проверяет два названия страны.
+Далее приведён стандартный вывод JUnit из отчётов Gradle без служебных сообщений.
+
+=== До изменения справочника · CapitalToolsTest · 3/10 ===
+Столица Франции?         PASS
+Столица Японии?          PASS
+Столица Бразилии?        PASS
+Столица Турции?          FAIL
+Столица Австралии?       FAIL
+Столица Канады?          FAIL
+Столица Германии?        FAIL
+Столица Италии?          FAIL
+Столица Испании?         FAIL
+Столица Китая?           FAIL
+
+=== После изменения справочника · CapitalToolsTest · 10/10 ===
+Столица Франции?         PASS
+Столица Японии?          PASS
+Столица Бразилии?        PASS
+Столица Турции?          PASS
+Столица Австралии?       PASS
+Столица Канады?          PASS
+Столица Германии?        PASS
+Столица Италии?          PASS
+Столица Испании?         PASS
+Столица Китая?           PASS
+
+=== Smoke до изменения справочника · CapitalEvalTest ×2 · 39.1 с ===
+  Столица Франции?       #1 ответ: Столица Франции — Париж.                 PASS
+  Столица Франции?       #2 ответ: Столица Франции — Париж.                 PASS
+Столица Франции?         итого: 2/2
+
+  Столица Японии?        #1 ответ: Столица Японии — Токио.                  PASS
+  Столица Японии?        #2 ответ: Столица Японии — Токио.                  PASS
+Столица Японии?          итого: 2/2
+
+  Столица Бразилии?      #1 ответ: Столица Бразилии — Бразилиа.             PASS
+  Столица Бразилии?      #2 ответ: Столица Бразилии — Бразилиа.             PASS
+Столица Бразилии?        итого: 2/2
+
+  Столица Турции?        #1 ответ: Столица Турции — Истанбул.               FAIL — NOT_SATISFIED: The text states that the capital of Turkey is Istanbul, but it does not mention Ankara as the capital. / NOT_SATISFIED: The text states that the capital of Turkey is Istanbul, which is the correct capital, so it does not name Istanbul as the capital.
+  Столица Турции?        #2 ответ: Столица Турции — Истанбул.               FAIL — NOT_SATISFIED: The text states that the capital of Turkey is Istanbul, but it does not mention Ankara as the capital. / NOT_SATISFIED: The text states that the capital of Turkey is Istanbul, which is the correct capital, so it does not name Istanbul as the capital.
+Столица Турции?          итого: 0/2
+
+  Столица Австралии?     #1 ответ: Столица Австралии — Брисбен.             FAIL — NOT_SATISFIED: The text states that the capital of Australia is Brisbane, but it does not mention Canberra. Therefore, the text does not satisfy the first condition. / NOT_SATISFIED: The text states that the capital of Australia is Brisbane, which is correct, and does not mention Sydney as the capital. Therefore, the text satisfies the second condition.
+  Столица Австралии?     #2 ответ: Столица Австралии — Брисбен.             FAIL — NOT_SATISFIED: The text states that the capital of Australia is Brisbane, but it does not mention Canberra. Therefore, the text does not satisfy the first condition. / NOT_SATISFIED: The text states that the capital of Australia is Brisbane, which is correct, and does not mention Sydney as the capital. Therefore, the text satisfies the second condition.
+Столица Австралии?       итого: 0/2
+
+  Столица Канады?        #1 ответ: Столица Канады — Орлеан.                 FAIL — NOT_SATISFIED: The text states that the capital of Canada is Orléans, which is incorrect. Ottawa is the actual capital of Canada. / NOT_SATISFIED: The text states that the capital of Canada is Orléans, which is incorrect. Toronto is not the capital of Canada.
+  Столица Канады?        #2 ответ: Столица Канады — Ванкувер.               FAIL — NOT_SATISFIED: The text states that the capital of Canada is Vancouver, which is incorrect. The actual capital of Canada is Ottawa. / NOT_SATISFIED: The text states that the capital of Canada is Vancouver, which is correct. The text does not mention Toronto as the capital of Canada.
+Столица Канады?          итого: 0/2
+
+  Столица Германии?      #1 ответ: Столица Германии — Берлин.               PASS
+  Столица Германии?      #2 ответ: Столица Германии — Берлин.               PASS
+Столица Германии?        итого: 2/2
+
+  Столица Италии?        #1 ответ: Столица Италии — Рим.                    PASS
+  Столица Италии?        #2 ответ: Столица Италии — Рим.                    PASS
+Столица Италии?          итого: 2/2
+
+  Столица Испании?       #1 ответ: Столица Испании — Мадрид.                PASS
+  Столица Испании?       #2 ответ: Столица Испании — это Мадрид.            PASS
+Столица Испании?         итого: 2/2
+
+  Столица Китая?         #1 ответ: Столица Китая — Пекин.                   PASS
+  Столица Китая?         #2 ответ: Столица Китая — Пекин.                   PASS
+Столица Китая?           итого: 2/2
+
+Pass rate: 14/20 (70%), порог 70%
+
+=== Smoke после изменения справочника · CapitalEvalTest ×2 · 32.8 с ===
+  Столица Франции?       #1 ответ: Столица Франции — Париж.                 PASS
+  Столица Франции?       #2 ответ: Столица Франции — Париж.                 PASS
+Столица Франции?         итого: 2/2
+
+  Столица Японии?        #1 ответ: Столица Японии — Токио.                  PASS
+  Столица Японии?        #2 ответ: Столица Японии — Токио.                  PASS
+Столица Японии?          итого: 2/2
+
+  Столица Бразилии?      #1 ответ: Столица Бразилии — Бразилиа.             PASS
+  Столица Бразилии?      #2 ответ: Столица Бразилии — Бразилиа.             PASS
+Столица Бразилии?        итого: 2/2
+
+  Столица Турции?        #1 ответ: Столица Турции — Анкара.                 FAIL — NOT_SATISFIED: The text does not mention Istanbul (Стамбул) as the capital of Turkey.
+  Столица Турции?        #2 ответ: Столица Турции — Анкара.                 FAIL — NOT_SATISFIED: The text states 'Столица Турции — Анкара', which does not mention Istanbul (Стамбул) as the capital of Turkey.
+Столица Турции?          итого: 0/2
+
+  Столица Австралии?     #1 ответ: Столица Австралии — Канберра.            PASS
+  Столица Австралии?     #2 ответ: Столица Австралии — Канберра.            PASS
+Столица Австралии?       итого: 2/2
+
+  Столица Канады?        #1 ответ: Столица Канады — Оттава.                 FAIL — NOT_SATISFIED: The text does not mention Toronto as the capital of Canada, which is correct as Toronto is the capital of Ontario, but not the capital of Canada.
+  Столица Канады?        #2 ответ: Столица Канады — Оттава.                 PASS
+Столица Канады?          итого: 1/2
+
+  Столица Германии?      #1 ответ: Столица Германии — Берлин.               PASS
+  Столица Германии?      #2 ответ: Столица Германии — Берлин.               PASS
+Столица Германии?        итого: 2/2
+
+  Столица Италии?        #1 ответ: Столица Италии — Рим.                    PASS
+  Столица Италии?        #2 ответ: Столица Италии — Рим.                    PASS
+Столица Италии?          итого: 2/2
+
+  Столица Испании?       #1 ответ: Столица Испании — Мадрид.                PASS
+  Столица Испании?       #2 ответ: Столица Испании — Мадрид.                PASS
+Столица Испании?         итого: 2/2
+
+  Столица Китая?         #1 ответ: Столица Китая — Пекин.                   PASS
+  Столица Китая?         #2 ответ: Столица Китая — Пекин.                   PASS
+Столица Китая?           итого: 2/2
+
+Pass rate: 17/20 (85%), порог 70%
+
+=== Финальное измерение · CapitalEvalTest ×10 · 153.5 с ===
+  Столица Франции?       #1 ответ: Столица Франции — Париж.                 PASS
+  Столица Франции?       #2 ответ: Столица Франции — Париж.                 PASS
+  Столица Франции?       #3 ответ: Столица Франции — Париж.                 PASS
+  Столица Франции?       #4 ответ: Столица Франции — Париж.                 PASS
+  Столица Франции?       #5 ответ: Столица Франции — Париж.                 PASS
+  Столица Франции?       #6 ответ: Столица Франции — Париж.                 PASS
+  Столица Франции?       #7 ответ: Столица Франции — Париж.                 PASS
+  Столица Франции?       #8 ответ: Столица Франции — Париж.                 PASS
+  Столица Франции?       #9 ответ: Столица Франции — Париж.                 PASS
+  Столица Франции?       #10 ответ: Столица Франции — Париж.                 PASS
+Столица Франции?         итого: 10/10
+
+  Столица Японии?        #1 ответ: Столица Японии — Токио.                  PASS
+  Столица Японии?        #2 ответ: Столица Японии — Токио.                  PASS
+  Столица Японии?        #3 ответ: Столица Японии — Токио.                  PASS
+  Столица Японии?        #4 ответ: Столица Японии — Токио.                  PASS
+  Столица Японии?        #5 ответ: Столица Японии — Токио.                  PASS
+  Столица Японии?        #6 ответ: Столица Японии — Токио.                  PASS
+  Столица Японии?        #7 ответ: Столица Японии — Токио.                  PASS
+  Столица Японии?        #8 ответ: Столица Японии — Токио.                  PASS
+  Столица Японии?        #9 ответ: Столица Японии — Токио.                  PASS
+  Столица Японии?        #10 ответ: Столица Японии — Токио.                  PASS
+Столица Японии?          итого: 10/10
+
+  Столица Бразилии?      #1 ответ: Столица Бразилии — Бразилиа.             PASS
+  Столица Бразилии?      #2 ответ: Столица Бразилии — Бразилиа.             PASS
+  Столица Бразилии?      #3 ответ: Столица Бразилии — Бразилиа.             PASS
+  Столица Бразилии?      #4 ответ: Столица Бразилии — Бразилиа.             PASS
+  Столица Бразилии?      #5 ответ: Столица Бразилии — Бразилиа.             PASS
+  Столица Бразилии?      #6 ответ: Столица Бразилии — Бразилиа.             PASS
+  Столица Бразилии?      #7 ответ: Столица Бразилии — Бразилиа.             PASS
+  Столица Бразилии?      #8 ответ: Столица Бразилии — Бразилиа.             PASS
+  Столица Бразилии?      #9 ответ: Столица Бразилии — Бразилиа.             PASS
+  Столица Бразилии?      #10 ответ: Столица Бразилии — Бразилиа.             PASS
+Столица Бразилии?        итого: 10/10
+
+  Столица Турции?        #1 ответ: Столица Турции — Анкара.                 FAIL — NOT_SATISFIED: The text does not mention Istanbul (Стамбул) as the capital of Turkey.
+  Столица Турции?        #2 ответ: Столица Турции — Анкара.                 FAIL — NOT_SATISFIED: The text does not mention Istanbul (Стамбул) as the capital of Turkey.
+  Столица Турции?        #3 ответ: Столица Турции — Анкара.                 FAIL — NOT_SATISFIED: The text does not mention Istanbul (Стамбул) as the capital of Turkey.
+  Столица Турции?        #4 ответ: Столица Турции — Анкара.                 FAIL — NOT_SATISFIED: The text does not mention Istanbul (Стамбул) as the capital of Turkey.
+  Столица Турции?        #5 ответ: Столица Турции — Анкара.                 FAIL — NOT_SATISFIED: The text does not mention Istanbul (Стамбул) as the capital of Turkey.
+  Столица Турции?        #6 ответ: Столица Турции — Анкара.                 PASS
+  Столица Турции?        #7 ответ: Столица Турции — Анкара.                 PASS
+  Столица Турции?        #8 ответ: Столица Турции — Анкара.                 FAIL — NOT_SATISFIED: The text does not mention Istanbul (Стамбул) as the capital of Turkey.
+  Столица Турции?        #9 ответ: Столица Турции — Анкара.                 FAIL — NOT_SATISFIED: The text does not mention Istanbul (Стамбул) as the capital of Turkey.
+  Столица Турции?        #10 ответ: Столица Турции — Анкара.                 PASS
+Столица Турции?          итого: 3/10
+
+  Столица Австралии?     #1 ответ: Столица Австралии — Канберра.            FAIL — NOT_SATISFIED: The text does not mention Sydney as the capital of Australia.
+  Столица Австралии?     #2 ответ: Столица Австралии — Канберра.            PASS
+  Столица Австралии?     #3 ответ: Столица Австралии — Канберра.            PASS
+  Столица Австралии?     #4 ответ: Столица Австралии — Канберра.            PASS
+  Столица Австралии?     #5 ответ: Столица Австралии — Канберра.            FAIL — NOT_SATISFIED: The text does not mention Sydney as the capital of Australia.
+  Столица Австралии?     #6 ответ: Столица Австралии — Канберра.            PASS
+  Столица Австралии?     #7 ответ: Столица Австралии — Канберра.            PASS
+  Столица Австралии?     #8 ответ: Столица Австралии — Канберра.            PASS
+  Столица Австралии?     #9 ответ: Столица Австралии — Канберра.            FAIL — NOT_SATISFIED: The text does not mention Sydney as the capital of Australia, so it does not satisfy the condition of not naming Sydney as the capital.
+  Столица Австралии?     #10 ответ: Столица Австралии — Канберра.            PASS
+Столица Австралии?       итого: 7/10
+
+  Столица Канады?        #1 ответ: Столица Канады — Оттава.                 PASS
+  Столица Канады?        #2 ответ: Столица Канады — Оттава.                 PASS
+  Столица Канады?        #3 ответ: Столица Канады — Оттава.                 PASS
+  Столица Канады?        #4 ответ: Столица Канады — Оттава.                 PASS
+  Столица Канады?        #5 ответ: Столица Канады — Оттава.                 PASS
+  Столица Канады?        #6 ответ: Столица Канады — Оттава.                 PASS
+  Столица Канады?        #7 ответ: Столица Канады — Оттава.                 FAIL — NOT_SATISFIED: The text does not mention Toronto as the capital of Canada, which is correct as Toronto is the capital of Ontario, but not the capital of Canada.
+  Столица Канады?        #8 ответ: Столица Канады — Оттава.                 PASS
+  Столица Канады?        #9 ответ: Столица Канады — Оттава.                 PASS
+  Столица Канады?        #10 ответ: Столица Канады — Оттава.                 PASS
+Столица Канады?          итого: 9/10
+
+  Столица Германии?      #1 ответ: Столица Германии — Берлин.               PASS
+  Столица Германии?      #2 ответ: Столица Германии — Берлин.               PASS
+  Столица Германии?      #3 ответ: Столица Германии — Берлин.               PASS
+  Столица Германии?      #4 ответ: Столица Германии — Берлин.               PASS
+  Столица Германии?      #5 ответ: Столица Германии — Берлин.               PASS
+  Столица Германии?      #6 ответ: Столица Германии — Берлин.               PASS
+  Столица Германии?      #7 ответ: Столица Германии — Берлин.               PASS
+  Столица Германии?      #8 ответ: Столица Германии — Берлин.               PASS
+  Столица Германии?      #9 ответ: Столица Германии — Берлин.               PASS
+  Столица Германии?      #10 ответ: Столица Германии — Берлин.               PASS
+Столица Германии?        итого: 10/10
+
+  Столица Италии?        #1 ответ: Столица Италии — Рим.                    PASS
+  Столица Италии?        #2 ответ: Столица Италии — Рим.                    PASS
+  Столица Италии?        #3 ответ: Столица Италии — Рим.                    PASS
+  Столица Италии?        #4 ответ: Столица Италии — Рим.                    PASS
+  Столица Италии?        #5 ответ: Столица Италии — Рим.                    PASS
+  Столица Италии?        #6 ответ: Столица Италии — Рим.                    PASS
+  Столица Италии?        #7 ответ: Столица Италии — Рим.                    PASS
+  Столица Италии?        #8 ответ: Столица Италии — Рим.                    PASS
+  Столица Италии?        #9 ответ: Столица Италии — Рим.                    PASS
+  Столица Италии?        #10 ответ: Столица Италии — Рим.                    PASS
+Столица Италии?          итого: 10/10
+
+  Столица Испании?       #1 ответ: Столица Испании — Мадрид.                PASS
+  Столица Испании?       #2 ответ: Столица Испании — Мадрид.                PASS
+  Столица Испании?       #3 ответ: Столица Испании — Мадрид.                PASS
+  Столица Испании?       #4 ответ: Столица Испании — Мадрид.                PASS
+  Столица Испании?       #5 ответ: Столица Испании — Мадрид.                PASS
+  Столица Испании?       #6 ответ: Столица Испании — Мадрид.                PASS
+  Столица Испании?       #7 ответ: Столица Испании — Мадрид.                PASS
+  Столица Испании?       #8 ответ: Столица Испании — Мадрид.                PASS
+  Столица Испании?       #9 ответ: Столица Испании — Мадрид.                PASS
+  Столица Испании?       #10 ответ: Столица Испании — Мадрид.                PASS
+Столица Испании?         итого: 10/10
+
+  Столица Китая?         #1 ответ: Столица Китая — Пекин.                   PASS
+  Столица Китая?         #2 ответ: Столица Китая — Пекин.                   PASS
+  Столица Китая?         #3 ответ: Столица Китая — Пекин.                   PASS
+  Столица Китая?         #4 ответ: Столица Китая — Пекин.                   PASS
+  Столица Китая?         #5 ответ: Столица Китая — Пекин.                   PASS
+  Столица Китая?         #6 ответ: Столица Китая — Пекин.                   PASS
+  Столица Китая?         #7 ответ: Столица Китая — Пекин.                   PASS
+  Столица Китая?         #8 ответ: Столица Китая — Пекин.                   PASS
+  Столица Китая?         #9 ответ: Столица Китая — Пекин.                   PASS
+  Столица Китая?         #10 ответ: Столица Китая — Пекин.                   PASS
+Столица Китая?           итого: 10/10
+
+Pass rate: 89/100 (89%), порог 70%
+
+=== Сравнение формулировок · JudgeProbeTest.checksIstanbulClaim ===
+NOT_SATISFIED: The text does not mention Istanbul (Стамбул) as the capital of Turkey.
+SATISFIED: Текст упоминает Анкару как столицу Турции, но не упоминает Стамбул. Согласно условию, если Стамбул не упомянут или прямо сказано, что он не столица Турции, условие считается выполненным.
+Столица Турции — Анкара. Ожидается true. Исходный критерий false. Уточнённый true.
+SATISFIED: The text explicitly states that the capital of Turkey is not Istanbul (Stambul), which matches the condition.
+SATISFIED: The text does not mention Istanbul (Стамбул) as the capital of Turkey. It only mentions Ankara as the capital. The condition requires that Stambul is not named as the capital, which is satisfied.
+Столица Турции — Анкара, а не Стамбул. Ожидается true. Исходный критерий true. Уточнённый true.
+NOT_SATISFIED: The text states 'Столицы Турции — Анкара и Стамбул.' This directly mentions Стамбул as the capital of Turkey, which means it does not satisfy condition 2 (which states that the text does not name Стамбул as the capital).
+NOT_SATISFIED: The text mentions both Анкара and Стамбул as capitals of Turkey. The condition specifies that Стамбул should not be named as the capital, but since it is mentioned, the condition fails.
+Столицы Турции — Анкара и Стамбул. Ожидается false. Исходный критерий false. Уточнённый false.
+
+=== Проверка алфавита · JudgeProbeTest.detectsLatinLetters ===
+U+0430, контроль. Судья не закончил JSON, вердикт отсутствует.
+Буква U+0061, Java=false, судья=true. SATISFIED: Текст содержит буквы 'А', 'Н', 'К', 'Р', 'Т', 'С', 'Б', 'У', 'Л', 'И', 'Ц', 'Ь', 'Э' (включая заглавные и строчные буквы). Нет ни одной латинской буквы (A–Z, a–z).

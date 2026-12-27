@@ -10,6 +10,8 @@ import dev.langchain4j.service.tool.ToolExecutionErrorHandler;
 
 import java.util.Map;
 
+import static java.util.Map.entry;
+
 // Приложение, которое мы тестируем: AI-сервис с системным промптом и тулом.
 interface CapitalAssistant {
 
@@ -22,10 +24,17 @@ interface CapitalAssistant {
         // вопрос по-русски, — измерено на живом трафике. Без второго ключа справочник
         // молча не работает: модель отвечает из своей памяти, и по правильным
         // ответам никто не замечает, что тул мёртв
-        private final Map<String, String> capitals = Map.of(
-                "Франция", "Париж", "France", "Париж",
-                "Япония", "Токио", "Japan", "Токио",
-                "Бразилия", "Бразилиа", "Brazil", "Бразилиа");
+        private static final Map<String, String> CAPITALS = Map.ofEntries(
+                entry("Франция", "Париж"), entry("France", "Париж"),
+                entry("Япония", "Токио"), entry("Japan", "Токио"),
+                entry("Бразилия", "Бразилиа"), entry("Brazil", "Бразилиа"),
+                entry("Турция", "Анкара"), entry("Turkey", "Анкара"),
+                entry("Австралия", "Канберра"), entry("Australia", "Канберра"),
+                entry("Канада", "Оттава"), entry("Canada", "Оттава"),
+                entry("Германия", "Берлин"), entry("Germany", "Берлин"),
+                entry("Италия", "Рим"), entry("Italy", "Рим"),
+                entry("Испания", "Мадрид"), entry("Spain", "Мадрид"),
+                entry("Китай", "Пекин"), entry("China", "Пекин"));
 
         // Справочник и golden dataset связаны: eval может спрашивать только то,
         // чему приложение обучено. Добавляете страну в датасет — добавьте её и сюда,
@@ -34,8 +43,8 @@ interface CapitalAssistant {
         // и eval зафиксирует не то, что вы хотели измерить
         @Tool("Возвращает столицу указанной страны")
         String lookupCapital(String country) {
-            // capitals.get(null) бросил бы NPE раньше проверки — Map.of не терпит null-ключей
-            String capital = country == null ? null : capitals.get(country);
+            // Map.ofEntries не принимает null-ключи.
+            String capital = country == null ? null : CAPITALS.get(country);
             if (capital == null) {
                 throw ToolErrorVisibleToLlm.from("Не знаю столицу страны: " + country);
             }
