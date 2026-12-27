@@ -2,18 +2,16 @@ package demo;
 
 import dev.langchain4j.test.judge.Judge;
 import dev.langchain4j.test.judge.JudgeContext;
-import dev.langchain4j.test.judge.JudgeCriterion;
 import dev.langchain4j.test.judge.JudgeRequest;
 import dev.langchain4j.test.judge.JudgeResponse;
 import dev.langchain4j.test.judge.JudgeVerdict;
 
-import java.util.ArrayList;
-import java.util.stream.Collectors;
 import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -68,19 +66,11 @@ class CapitalEvalTest {
                 long iterationStart = System.currentTimeMillis();
                 String answer = assistant.chat(test.question());
 
-                // ключ кейса — чеклист критериев, а не одиночная строка:
-                // «что обязано быть» всегда, «чего быть не должно» — если задано в датасете
-                List<JudgeCriterion> criteria = new ArrayList<>();
-                criteria.add(JudgeCriterion.from("называет столицей " + test.expectedCapital()));
-                if (test.extraCriterion() != null) {
-                    criteria.add(JudgeCriterion.from(test.extraCriterion()));
-                }
-
                 // evaluate() — тот же судья, но вердикт возвращается значением, а не падением теста
                 JudgeResponse response = judge.evaluate(JudgeRequest.builder()
                         .text(answer)
                         .context(JudgeContext.from(test.question()))
-                        .criteria(criteria)
+                        .criteria(CapitalCriteria.forCase(test))
                         .build());
 
                 // попытка засчитана, только если судья подтвердил КАЖДЫЙ критерий ключа

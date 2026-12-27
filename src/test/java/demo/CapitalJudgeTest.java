@@ -49,7 +49,7 @@ class CapitalJudgeTest {
 
         judge.assertThat(answer)
                 .given(test.question())
-                .satisfies("называет столицей " + test.expectedCapital());
+                .satisfies(CapitalCriteria.forCase(test));
     }
 
     // Судья обязан не только пропускать верное, но и ловить неверное —
